@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StepFolio — 100% Local SOP & Step-by-Step Guide Recorder</title>
+  <meta name="description" content="Turn browser clicks into polished step-by-step SOP guides with auto-blur privacy shield & offline PDF, HTML, PNG, Markdown, and Word export. One-time $9.9 / ¥39, zero subscription." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">S</span>
+        <span data-i18n="brand">StepFolio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#compare" data-i18n="navCompare">vs Scribe</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+        <button id="langSwitch" class="lang-pill">中文</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="pill" data-i18n="heroPill">100% Local · Zero Cloud Upload · One-Time Purchase</div>
+        <h1 data-i18n="heroTitle">Turn browser clicks into editorial SOP guides — without paying $29/mo.</h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          Record any web workflow in one click. Auto-blur sensitive PII, highlight steps with Smart Spotlight Zoom, and export offline to Interactive HTML, Branded PDF, Long PNG, Markdown ZIP, or Word.
+        </p>
+        <div class="cta-row">
+          <a href="#pricing" class="btn-primary" data-i18n="ctaPrimary">Get StepFolio Pro — $9.9 Lifetime</a>
+          <a href="#demo" class="btn-secondary" data-i18n="ctaDemo">Try Interactive Preview ↓</a>
+        </div>
+        <div class="trust-row">
+          <span data-i18n="trust1">✓ Works on Chrome & Edge</span>
+          <span data-i18n="trust2">✓ Zero account required</span>
+          <span data-i18n="trust3">✓ 100% offline license key</span>
+        </div>
+      </div>
+
+      <div class="hero-card" id="demo">
+        <div class="demo-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span data-i18n="demoBar">Interactive Output Preview</span>
+          <div class="demo-toggles">
+            <button id="demoBlurBtn" class="mini-toggle active" data-i18n="demoToggleBlur">Auto-Blur PII: ON</button>
+            <button id="demoZoomBtn" class="mini-toggle" data-i18n="demoToggleZoom">Spotlight Zoom: OFF</button>
+          </div>
+        </div>
+        <div class="demo-stage" id="demoStage">
+          <div class="mock-step-head">
+            <span class="mock-badge">2</span>
+            <div>
+              <strong data-i18n="demoStepTitle">Click "Export Monthly PDF Pack" in Billing</strong>
+              <div class="mock-url">https://app.acme-workspace.io/billing</div>
+            </div>
+          </div>
+          <div class="mock-screen" id="mockScreen">
+            <div class="mock-pii-row">
+              <div>
+                <small>BILLING EMAIL</small>
+                <div class="pii-val blurred" id="piiEmail">finance.ops@acme-corp.io</div>
+              </div>
+              <div>
+                <small>CARD ON FILE</small>
+                <div class="pii-val blurred" id="piiCard">4532 •••• •••• 8842</div>
+              </div>
+            </div>
+            <div class="mock-table">
+              <div><span>INV-2026-1201</span><span>Enterprise (25 seats)</span><strong>$725.00</strong></div>
+              <div><span>INV-2026-1101</span><span>Enterprise (25 seats)</span><strong>$725.00</strong></div>
+            </div>
+            <div class="mock-cta-wrap">
+              <div class="mock-cta-btn">Export Monthly PDF Pack</div>
+              <div class="click-ring"><span>2</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="section-title" data-i18n="featTitle">Built for teams who care about privacy & clean docs</h2>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-icon">🛡️</div>
+          <h3 data-i18n="f1Title">Auto-Privacy PII Shield</h3>
+          <p data-i18n="f1Desc">Automatically detects emails, phone numbers, card digits, password inputs, and API tokens on screen and blurs them locally before export.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🔍</div>
+          <h3 data-i18n="f2Title">Smart Spotlight Zoom</h3>
+          <p data-i18n="f2Desc">Auto-crops and frames your clicked button with a numbered ring so readers never squint at tiny full-screen dumps.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📦</div>
+          <h3 data-i18n="f3Title">5-in-1 Offline Exporters</h3>
+          <p data-i18n="f3Desc">Export Interactive HTML (with TOC & dark mode), Branded PDF, Long Infographic PNG, Markdown + Images ZIP, and Word (.doc).</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🔒</div>
+          <h3 data-i18n="f4Title">Zero Cloud. Zero Telemetry.</h3>
+          <p data-i18n="f4Desc">All screenshots live strictly inside your browser's local IndexedDB. Safe for internal admin panels, finance, HR, and client systems.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🎨</div>
+          <h3 data-i18n="f5Title">Full Studio Annotator</h3>
+          <p data-i18n="f5Desc">Draw mosaic blur rectangles, highlight boxes, directional arrows, text callouts, reorder steps, and insert tip callout cards.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🔑</div>
+          <h3 data-i18n="f6Title">True Lifetime Ownership</h3>
+          <p data-i18n="f6Desc">Verified offline via ECDSA P-256 cryptography. No login wall, no seat tax, no surprise renewal bills — ever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="compare">
+    <div class="container">
+      <h2 class="section-title" data-i18n="cmpTitle">Stop paying $276+/year to document your own browser clicks</h2>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th data-i18n="cmpColFeature">Feature</th>
+              <th class="col-hl">StepFolio Pro</th>
+              <th>Scribe / Tango Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="cmpPrice">Price</td>
+              <td class="col-hl"><strong data-i18n="cmpOurPrice">$9.9 / ¥39 once (Lifetime)</strong></td>
+              <td>$23 – $29 / user / month</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpData">Where screenshots go</td>
+              <td class="col-hl"><strong data-i18n="cmpOurData">100% Local Browser Storage</strong></td>
+              <td data-i18n="cmpTheirData">Uploaded to third-party cloud</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpExport">PDF, HTML, PNG, Markdown ZIP, Word</td>
+              <td class="col-hl"><strong data-i18n="cmpYes">Included offline</strong></td>
+              <td data-i18n="cmpGated">Locked behind paid seats</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpRedaction">Auto-PII Redaction & Blur</td>
+              <td class="col-hl"><strong data-i18n="cmpYes">Included</strong></td>
+              <td data-i18n="cmpEnterprise">Often Enterprise tier only</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpAccount">Account & Login Required</td>
+              <td class="col-hl"><strong data-i18n="cmpNo">None</strong></td>
+              <td data-i18n="cmpRequired">Mandatory</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <h2 class="section-title" data-i18n="priceTitle">Simple, fair one-time pricing</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="plan-name" data-i18n="freePlan">Free</div>
+          <div class="plan-price">$0</div>
+          <p class="plan-sub" data-i18n="freeSub">Generous local recorder for everyday guides.</p>
+          <ul>
+            <li data-i18n="freeF1">Unlimited recordings & local guides</li>
+            <li data-i18n="freeF2">Manual blur, highlight box, arrow & callout</li>
+            <li data-i18n="freeF3">Interactive HTML & Copy Markdown (up to 12 steps)</li>
+            <li data-i18n="freeF4">100% local privacy, zero account</li>
+          </ul>
+          <a href="#install" class="btn-secondary full" data-i18n="freeCta">Install Free Extension</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="pop-badge" data-i18n="proPopular">LIFETIME DEAL</div>
+          <div class="plan-name">StepFolio Pro</div>
+          <div class="plan-price"><span data-i18n="proPrice">$9.9</span> <small data-i18n="proOnce">one-time</small></div>
+          <p class="plan-sub" data-i18n="proSub">Unlock everything forever with an offline license key.</p>
+          <ul>
+            <li data-i18n="proF1">Unlimited steps per exported guide</li>
+            <li data-i18n="proF2">All 5 formats: HTML, PDF, Long PNG, Markdown ZIP & Word</li>
+            <li data-i18n="proF3">One-click Auto-PII Privacy Shield & Smart Spotlight Zoom</li>
+            <li data-i18n="proF4">Custom Company Logo, Accent Color & Remove Watermark</li>
+            <li data-i18n="proF5">Offline ECDSA license key — instant delivery</li>
+          </ul>
+          <div class="price-ctas">
+            <a id="ctaBuyGlobal" href="https://stepfolio.gumroad.com/l/pro" target="_blank" rel="noopener" class="btn-primary full" data-i18n="buyGlobal">Buy Global ($9.9 · Gumroad)</a>
+            <a id="ctaBuyCn" href="https://afdian.com/a/stepfolio" target="_blank" rel="noopener" class="btn-dark full" data-i18n="buyCn">国内买断 (¥39 · 爱发电)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 StepFolio · 100% Local SOP Recorder</div>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+        <a id="supportLink" href="mailto:support@stepfolio.app">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

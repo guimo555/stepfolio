@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — StepFolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><span class="brand-mark">S</span><span>StepFolio</span></a>
+      <a href="index.html" class="btn-secondary">← Back</a>
+    </div>
+  </nav>
+  <main class="container" style="max-width:780px;padding:48px 20px 80px;">
+    <h1>Privacy Policy / 隐私政策</h1>
+    <p style="color:#64748b;">Last Updated: December 2026</p>
+
+    <h2>1. Zero Data Collection (100% Local Architecture)</h2>
+    <p>StepFolio is engineered as a 100% local-first browser extension. We do <strong>not</strong> operate any backend server, analytics tracker, telemetry pipeline, or cloud storage for your recordings.</p>
+    <ul>
+      <li>All captured screenshots, click coordinates, step descriptions, annotations, and branding assets are stored strictly on your own device using your browser's local <code>IndexedDB</code> and <code>chrome.storage.local</code>.</li>
+      <li>No webpage content, screenshots, URLs, or personal data ever leave your browser.</li>
+      <li>Pro license keys are verified 100% offline inside your browser using ECDSA P-256 public-key cryptography (Web Crypto API).</li>
+    </ul>
+
+    <h2>2. Permission Justification</h2>
+    <ul>
+      <li><strong>activeTab &amp; host_permissions (&lt;all_urls&gt;)</strong>: Used exclusively while you actively click "Start Recording" to capture visible tab screenshots and preserve recording continuity across page navigations. StepFolio does not run passively on websites when idle.</li>
+      <li><strong>scripting</strong>: Used to dynamically inject the lightweight recording overlay only during an active recording session.</li>
+      <li><strong>storage &amp; unlimitedStorage</strong>: Used solely to save your local guides, settings, and offline Pro license status on your device.</li>
+      <li><strong>tabs</strong>: Used to identify the recorded tab and open the local StepFolio Studio page.</li>
+    </ul>
+
+    <h2>3. 中文隐私声明</h2>
+    <p>StepFolio 步册采用 100% 纯本地离线架构，<strong>不收集、不上传、不共享</strong>任何用户数据。所有录制的网页截图、点击步骤、脱敏打码记录与导出文件均仅保存在您本机浏览器的 IndexedDB 中；Pro 授权码亦通过浏览器内置加密算法纯离线校验，无任何后台数据回传。</p>
+
+    <h2>4. Contact</h2>
+    <p>If you have any privacy questions, contact <a href="mailto:support@stepfolio.app">support@stepfolio.app</a>.</p>
+  </main>
+</body>
+</html>
