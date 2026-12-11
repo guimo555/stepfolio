@@ -1,7 +1,8 @@
 const SITE_CONFIG = {
+  edgeStoreUrl: 'https://microsoftedge.microsoft.com/addons/detail/aacmgdadjccjjhgcledioofffalmlphf',
   checkoutGlobal: 'https://stepfolio.gumroad.com/l/pro',
   checkoutCn: 'https://afdian.com/a/guimo555',
-  supportEmail: 'support@stepfolio.app',
+  supportUrl: 'https://github.com/guimo555/stepfolio/issues',
 };
 
 const COPY = {
@@ -14,7 +15,8 @@ const COPY = {
     heroPill: '100% Local · Zero Cloud Upload · One-Time Purchase',
     heroTitle: 'Turn browser clicks into editorial SOP guides — without paying $29/mo.',
     heroSub: 'Record any web workflow in one click. Auto-blur sensitive PII, highlight steps with Smart Spotlight Zoom, and export offline to Interactive HTML, Branded PDF, Long PNG, Markdown ZIP, or Word.',
-    ctaPrimary: 'Get StepFolio Pro — $9.9 Lifetime',
+    ctaInstallHero: 'Install Free on Edge Add-ons',
+    ctaPrimary: 'Get Pro — $9.9 Lifetime',
     ctaDemo: 'Try Interactive Preview ↓',
     trust1: '✓ Works on Chrome & Edge',
     trust2: '✓ Zero account required',
@@ -56,7 +58,7 @@ const COPY = {
     freeF2: 'Manual blur, highlight box, arrow & callout',
     freeF3: 'Interactive HTML & Copy Markdown (up to 12 steps)',
     freeF4: '100% local privacy, zero account',
-    freeCta: 'Install Free Extension',
+    freeCta: 'Install Free on Edge Add-ons',
     proPopular: 'LIFETIME DEAL',
     proPrice: '$9.9',
     proOnce: 'one-time',
@@ -78,7 +80,8 @@ const COPY = {
     heroPill: '100% 纯本地运行 · 零云端上传 · 一次买断',
     heroTitle: '一键把网页点击变成精美图文操作指南，告别 ¥200/月 订阅。',
     heroSub: '点击浏览器插件即可自动录屏抓步骤。内置一键隐私打码、点击焦点放大，纯离线导出交互式 HTML、品牌 PDF、杂志风长图 PNG、Markdown ZIP 和 Word 文档。',
-    ctaPrimary: '买断 StepFolio Pro — ¥39 / $9.9',
+    ctaInstallHero: '免费安装 Edge 官方商店插件',
+    ctaPrimary: '买断 Pro — ¥39 / $9.9',
     ctaDemo: '体验实时交互预览 ↓',
     trust1: '✓ 支持 Chrome 与 Edge',
     trust2: '✓ 无需注册登录',
@@ -120,7 +123,7 @@ const COPY = {
     freeF2: '支持手动打码、高亮框、箭头与文字标注',
     freeF3: '支持导出交互式 HTML 与复制 Markdown（限 12 步）',
     freeF4: '100% 纯本地运行，免注册',
-    freeCta: '免费安装浏览器插件',
+    freeCta: '免费安装 Edge 官方商店插件',
     proPopular: '终身买断',
     proPrice: '¥39',
     proOnce: '一次付费 · 永久有效',
@@ -176,8 +179,10 @@ document.getElementById('demoZoomBtn').addEventListener('click', () => {
   updateDemoBtns();
 });
 
+document.getElementById('ctaInstallHero').href = SITE_CONFIG.edgeStoreUrl;
+document.getElementById('ctaInstallFree').href = SITE_CONFIG.edgeStoreUrl;
 document.getElementById('ctaBuyGlobal').href = SITE_CONFIG.checkoutGlobal;
 document.getElementById('ctaBuyCn').href = SITE_CONFIG.checkoutCn;
-document.getElementById('supportLink').href = `mailto:${SITE_CONFIG.supportEmail}`;
+document.getElementById('supportLink').href = SITE_CONFIG.supportUrl;
 
 renderLang();
