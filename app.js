@@ -1,6 +1,6 @@
 const SITE_CONFIG = {
   edgeStoreUrl: 'https://microsoftedge.microsoft.com/addons/detail/aacmgdadjccjjhgcledioofffalmlphf',
-  checkoutGlobal: 'https://stepfolio.gumroad.com/l/pro',
+  checkoutGlobal: 'https://guimofu.gumroad.com/l/stepfolio-pro',
   checkoutCn: 'https://afdian.com/a/guimo555',
   supportUrl: 'https://github.com/guimo555/stepfolio/issues',
 };
