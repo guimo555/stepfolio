@@ -9,6 +9,8 @@ const COPY = {
   en: {
     brand: 'StepFolio',
     navFeatures: 'Features',
+    navBlurTool: 'Blur Tool',
+    navSopTool: 'SOP Builder',
     navCompare: 'vs Scribe',
     navPricing: 'Pricing',
     navPrivacy: 'Privacy',
@@ -74,6 +76,8 @@ const COPY = {
   zh: {
     brand: 'StepFolio 步册',
     navFeatures: '核心功能',
+    navBlurTool: '在线打码器',
+    navSopTool: 'SOP 生成器',
     navCompare: '对比 Scribe',
     navPricing: '买断价格',
     navPrivacy: '隐私政策',

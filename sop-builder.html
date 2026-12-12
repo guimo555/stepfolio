@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Online SOP &amp; Step-by-Step Guide Builder (Offline HTML, PDF, Markdown) — StepFolio</title>
+  <meta name="description" content="Create clean step-by-step SOP guides right in your browser with zero signup. Add steps, paste screenshots (Ctrl+V), and export standalone Interactive HTML, Markdown, or Print PDF locally." />
+  <link rel="canonical" href="https://guimo555.github.io/stepfolio/sop-builder.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Online SOP &amp; Step-by-Step Guide Builder — Zero Signup | StepFolio" />
+  <meta property="og:description" content="Build step-by-step SOPs in your browser and export single-file Interactive HTML, Markdown, or PDF 100% locally." />
+  <meta property="og:url" content="https://guimo555.github.io/stepfolio/sop-builder.html" />
+  <meta property="og:image" content="https://guimo555.github.io/stepfolio/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "StepFolio Free Online SOP Builder",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://guimo555.github.io/stepfolio/sop-builder.html"
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .builder-hero { padding: 42px 0 24px; background: radial-gradient(circle at 80% 0%, #eef2ff 0%, #ffffff 60%); }
+    .builder-hero h1 { font-size: 34px; margin-bottom: 10px; }
+    .builder-hero .hero-sub { font-size: 15.5px; margin-bottom: 0; max-width: 780px; }
+    .builder-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; margin: 24px 0 40px; align-items: start; }
+    @media (max-width: 920px) { .builder-grid { grid-template-columns: 1fr; } }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: 0 10px 30px rgba(15,23,42,.06); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .panel-head h2 { margin: 0; font-size: 17px; }
+    .field { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; margin-bottom: 10px; }
+    .field:focus { outline: 2px solid #c7d2fe; border-color: var(--accent); }
+    .step-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; background: #f8fafc; }
+    .step-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .step-num { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; display: grid; place-items: center; flex-shrink: 0; }
+    .step-top input { margin-bottom: 0; flex: 1; background: #fff; }
+    .mini-btn { border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mini-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
+    .img-drop { border: 1.5px dashed #cbd5e1; border-radius: 10px; padding: 10px; text-align: center; background: #fff; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+    .img-drop img { max-width: 100%; max-height: 180px; border-radius: 8px; display: block; margin: 0 auto 6px; }
+    .export-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preview-doc { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .preview-doc h3 { margin: 0 0 6px; font-size: 22px; }
+    .preview-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+    .pv-step { border-top: 1px solid var(--border); padding: 16px 0; }
+    .pv-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .pv-step p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+    .pv-step img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99; }
+    .toast.show { opacity: 1; }
+    @media print {
+      .nav, .builder-hero .pill, .builder-hero h1, .builder-hero .hero-sub, .editor-col, .panel-head .export-bar, .section, .footer { display: none !important; }
+      .builder-grid { display: block !important; margin: 0 !important; }
+      .panel { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><span class="brand-mark">S</span><span data-i18n="brand">StepFolio</span></a>
+      <div class="nav-links">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="screenshot-blur.html" data-i18n="navBlurTool">Blur Tool</a>
+        <a href="sop-builder.html" style="color:var(--accent)" data-i18n="navSopTool">SOP Builder</a>
+        <a href="scribe-alternative.html" data-i18n="navCompare">vs Scribe</a>
+        <button id="langBtn" class="lang-pill">中文</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="builder-hero">
+    <div class="container">
+      <div class="pill" data-i18n="pill">100% Local Web App · Zero Account · Instant HTML / Markdown / PDF</div>
+      <h1 data-i18n="title">Free Online SOP &amp; Step-by-Step Guide Builder</h1>
+      <p class="hero-sub" data-i18n="sub">
+        Write steps, attach screenshots, preview live, and export a standalone Interactive HTML guide, Markdown, or Print PDF — all locally inside your browser.
+      </p>
+
+      <div class="builder-grid">
+        <div class="panel editor-col">
+          <div class="panel-head">
+            <h2 data-i18n="editorTitle">Guide Editor</h2>
+            <div style="display:flex;gap:6px;">
+              <button id="btnSample" class="mini-btn" data-i18n="btnSample">Load Sample SOP</button>
+              <button id="btnAddStep" class="mini-btn" style="background:#4f46e5;color:#fff;border-color:#4f46e5;" data-i18n="btnAdd">+ Add Step</button>
+            </div>
+          </div>
+          <input id="docTitle" class="field" placeholder="Guide Title (e.g. Monthly Billing Export SOP)" />
+          <input id="docDesc" class="field" placeholder="Short overview or prerequisites..." />
+          <div id="stepsList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="previewTitle">Live Output Preview</h2>
+            <div class="export-bar">
+              <button id="btnHtml" class="mini-btn" style="background:#4f46e5;color:#fff;border-color:#4f46e5;" data-i18n="expHtml">⬇ Interactive HTML</button>
+              <button id="btnMd" class="mini-btn" data-i18n="expMd">📋 Copy Markdown</button>
+              <button id="btnPdf" class="mini-btn" data-i18n="expPdf">🖨 Print / PDF</button>
+            </div>
+          </div>
+          <div id="previewDoc" class="preview-doc"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h2 data-i18n="ctaTitle">Want Browser Clicks Captured Automatically?</h2>
+        <p data-i18n="ctaDesc">Stop manually snapping and uploading screenshots for each step. Install StepFolio's 100% local extension to record web workflows in 1 click, auto-blur PII on pixels, and export HTML, PDF, Long PNG, Markdown ZIP &amp; Word.</p>
+        <div class="cta-row">
+          <a href="https://microsoftedge.microsoft.com/addons/detail/aacmgdadjccjjhgcledioofffalmlphf" target="_blank" rel="noopener" class="btn-white" data-i18n="ctaInstall">Install StepFolio Free on Edge</a>
+          <a href="https://guimofu.gumroad.com/l/stepfolio-pro" target="_blank" rel="noopener" class="btn-outline-white" data-i18n="ctaPro">Unlock Lifetime Pro ($9.90)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 StepFolio · 100% Local SOP Recorder</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="screenshot-blur.html">Screenshot Blur Tool</a>
+        <a href="scribe-alternative.html">Scribe Alternative</a>
+        <a href="tango-alternative.html">Tango Alternative</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DICT = {
+      en: {
+        brand: 'StepFolio', navHome: 'Home', navBlurTool: 'Blur Tool', navSopTool: 'SOP Builder', navCompare: 'vs Scribe',
+        pill: '100% Local Web App · Zero Account · Instant HTML / Markdown / PDF',
+        title: 'Free Online SOP & Step-by-Step Guide Builder',
+        sub: 'Write steps, attach screenshots, preview live, and export a standalone Interactive HTML guide, Markdown, or Print PDF — all locally inside your browser.',
+        editorTitle: 'Guide Editor', btnSample: 'Load Sample SOP', btnAdd: '+ Add Step',
+        previewTitle: 'Live Output Preview', expHtml: '⬇ Interactive HTML', expMd: '📋 Copy Markdown', expPdf: '🖨 Print / PDF',
+        ctaTitle: 'Want Browser Clicks Captured Automatically?',
+        ctaDesc: "Stop manually snapping and uploading screenshots for each step. Install StepFolio's 100% local extension to record web workflows in 1 click, auto-blur PII on pixels, and export HTML, PDF, Long PNG, Markdown ZIP & Word.",
+        ctaInstall: 'Install StepFolio Free on Edge', ctaPro: 'Unlock Lifetime Pro ($9.90)',
+        dropImg: 'Click to attach screenshot (or blur it first in Blur Tool)',
+        mdCopied: 'Markdown copied to clipboard!', htmlSaved: 'Standalone Interactive HTML exported!'
+      },
+      zh: {
+        brand: 'StepFolio 步册', navHome: '官网首页', navBlurTool: '在线打码器', navSopTool: 'SOP 生成器', navCompare: '对比 Scribe',
+        pill: '100% 纯本地运行 · 免注册登录 · 一键导出 HTML / Markdown / PDF',
+        title: '免费在线 SOP 操作指南生成器（纯本地）',
+        sub: '不用装软件、免注册登录，直接在浏览器里写步骤、贴截图、实时预览，纯离线导出单文件交互式 HTML 教程、Markdown 或打印 PDF。',
+        editorTitle: '步骤编辑器', btnSample: '加载示例 SOP', btnAdd: '+ 新增步骤',
+        previewTitle: '实时成稿预览', expHtml: '⬇ 导出交互式 HTML', expMd: '📋 复制 Markdown', expPdf: '🖨 打印 / PDF',
+        ctaTitle: '不想每一步都手动截屏、手动贴图？',
+        ctaDesc: '装上 StepFolio 步册浏览器插件：正常点一遍网页自动抓图写步骤，内置一键隐私打码与焦点放大，纯离线导出 HTML、PDF、长图 PNG、Markdown ZIP 和 Word。',
+        ctaInstall: '免费安装 Edge 官方商店插件', ctaPro: '一次买断终身 Pro ($9.90 / ¥39)',
+        dropImg: '点击上传本步截图（敏感图可先用上方「在线打码器」脱敏）',
+        mdCopied: 'Markdown 已复制到剪贴板！', htmlSaved: '单文件交互式 HTML 已导出！'
+      }
+    };
+
+    let lang = (navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    const titleEl = document.getElementById('docTitle');
+    const descEl = document.getElementById('docDesc');
+    const stepsList = document.getElementById('stepsList');
+    const previewDoc = document.getElementById('previewDoc');
+    const toastEl = document.getElementById('toast');
+
+    let steps = [];
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function loadSample() {
+      if (lang === 'zh') {
+        titleEl.value = '月度财务对账单导出 SOP';
+        descEl.value = '适用于财务与运营同事每月 1 日导出企业账单 PDF，全程无需暴露客户敏感信息。';
+        steps = [
+          { title: '进入企业后台「账单管理」页面', note: '使用管理员账号登录系统后，在左侧导航栏点击 Billing -> Monthly Statements。', img: '' },
+          { title: '核对账期并筛选已结算记录', note: '将日期范围选为上月 1 日至月末，勾选「仅显示已支付」状态。', img: '' },
+          { title: '点击右上角「Export Monthly PDF Pack」归档', note: '下载压缩包后重命名为 YYYY-MM-Billing.zip 存入共享财务目录。', img: '' }
+        ];
+      } else {
+        titleEl.value = 'Monthly Billing Statement Export SOP';
+        descEl.value = 'Standard workflow for finance & ops team members to export verified monthly PDF packs on the 1st of each month.';
+        steps = [
+          { title: 'Open Billing -> Monthly Statements', note: 'Sign into the workspace admin dashboard and select Billing in the left sidebar.', img: '' },
+          { title: 'Filter for previous month paid invoices', note: 'Choose last month in the date picker and confirm every invoice status shows Paid.', img: '' },
+          { title: 'Click "Export Monthly PDF Pack" to archive', note: 'Save the exported archive using the YYYY-MM-Billing naming convention.', img: '' }
+        ];
+      }
+      renderAll();
+    }
+
+    function renderEditor() {
+      stepsList.innerHTML = '';
+      steps.forEach((st, idx) => {
+        const card = document.createElement('div');
+        card.className = 'step-card';
+        card.innerHTML = `
+          <div class="step-top">
+            <span class="step-num">${idx + 1}</span>
+            <input class="field step-title" value="${escapeHtml(st.title)}" placeholder="Step action..." />
+            <button class="mini-btn up" title="Move up">↑</button>
+            <button class="mini-btn down" title="Move down">↓</button>
+            <button class="mini-btn danger del" title="Delete">✕</button>
+          </div>
+          <textarea class="field step-note" rows="2" placeholder="Optional details, warnings, or tips...">${escapeHtml(st.note)}</textarea>
+          <div class="img-drop">
+            ${st.img ? `<img src="${st.img}" alt="Step ${idx + 1}" />` : ''}
+            <span>${DICT[lang].dropImg}</span>
+            <input type="file" accept="image/*" hidden />
+          </div>
+        `;
+        card.querySelector('.step-title').addEventListener('input', (e) => { steps[idx].title = e.target.value; renderPreview(); });
+        card.querySelector('.step-note').addEventListener('input', (e) => { steps[idx].note = e.target.value; renderPreview(); });
+        card.querySelector('.up').addEventListener('click', () => { if (idx > 0) { [steps[idx - 1], steps[idx]] = [steps[idx], steps[idx - 1]]; renderAll(); } });
+        card.querySelector('.down').addEventListener('click', () => { if (idx < steps.length - 1) { [steps[idx + 1], steps[idx]] = [steps[idx], steps[idx + 1]]; renderAll(); } });
+        card.querySelector('.del').addEventListener('click', () => { steps.splice(idx, 1); renderAll(); });
+        const drop = card.querySelector('.img-drop');
+        const fi = drop.querySelector('input');
+        drop.addEventListener('click', () => fi.click());
+        fi.addEventListener('change', (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { steps[idx].img = r.result; renderAll(); };
+          r.readAsDataURL(f);
+        });
+        stepsList.appendChild(card);
+      });
+    }
+
+    function renderPreview() {
+      const t = titleEl.value.trim() || 'Untitled SOP Guide';
+      const d = descEl.value.trim();
+      const dateStr = new Date().toISOString().slice(0, 10);
+      previewDoc.innerHTML = `
+        <h3>${escapeHtml(t)}</h3>
+        <div class="preview-meta">${steps.length} steps · Updated ${dateStr} · Built locally with StepFolio</div>
+        ${d ? `<p style="margin:0 0 14px;color:#334155;font-size:14.5px;">${escapeHtml(d)}</p>` : ''}
+        ${steps.map((st, i) => `
+          <div class="pv-step">
+            <div class="pv-step-head">
+              <span class="step-num">${i + 1}</span>
+              <strong>${escapeHtml(st.title || 'Step ' + (i + 1))}</strong>
+            </div>
+            ${st.note ? `<p>${escapeHtml(st.note)}</p>` : ''}
+            ${st.img ? `<img src="${st.img}" alt="Step ${i + 1}" />` : ''}
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderAll() { renderEditor(); renderPreview(); }
+
+    function buildInteractiveHtml() {
+      const t = escapeHtml(titleEl.value.trim() || 'StepFolio SOP Guide');
+      const d = escapeHtml(descEl.value.trim());
+      const bodySteps = steps.map((st, i) => `
+        <section class="step">
+          <label class="step-head"><input type="checkbox" /><span class="num">${i + 1}</span><h2>${escapeHtml(st.title || 'Step ' + (i + 1))}</h2></label>
+          ${st.note ? `<p>${escapeHtml(st.note)}</p>` : ''}
+          ${st.img ? `<img src="${st.img}" alt="Step ${i + 1}" />` : ''}
+        </section>`).join('');
+      return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${t}</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.6;color:#0f172a;background:#fff}body.dark{background:#0f172a;color:#f8fafc}body.dark .step{border-color:#334155}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}button{padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;cursor:pointer;font-weight:700}.step{border-top:1px solid #e2e8f0;padding:20px 0}.step-head{display:flex;align-items:center;gap:10px;cursor:pointer}.num{width:28px;height:28px;border-radius:8px;background:#4f46e5;color:#fff;display:grid;place-items:center;font-weight:800}h2{margin:0;font-size:18px}img{max-width:100%;border-radius:10px;border:1px solid #e2e8f0;margin-top:10px}footer{margin-top:36px;font-size:12px;color:#64748b}</style></head>
+<body><header><div><h1>${t}</h1>${d ? `<p>${d}</p>` : ''}</div><button onclick="document.body.classList.toggle('dark')">🌓 Theme</button></header>${bodySteps}<footer>Generated 100% locally with <a href="https://guimo555.github.io/stepfolio/">StepFolio</a></footer></body></html>`;
+    }
+
+    document.getElementById('btnAddStep').addEventListener('click', () => {
+      steps.push({ title: '', note: '', img: '' });
+      renderAll();
+    });
+    document.getElementById('btnSample').addEventListener('click', loadSample);
+    titleEl.addEventListener('input', renderPreview);
+    descEl.addEventListener('input', renderPreview);
+
+    document.getElementById('btnHtml').addEventListener('click', () => {
+      const blob = new Blob([buildInteractiveHtml()], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.download = `stepfolio-sop-${Date.now()}.html`;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      showToast(DICT[lang].htmlSaved);
+    });
+
+    document.getElementById('btnMd').addEventListener('click', async () => {
+      const t = titleEl.value.trim() || 'Untitled SOP Guide';
+      const d = descEl.value.trim();
+      const md = [`# ${t}`, d ? `\n${d}\n` : '', ...steps.map((st, i) => `## ${i + 1}. ${st.title || 'Step ' + (i + 1)}\n${st.note ? st.note + '\n' : ''}`)].join('\n');
+      try { await navigator.clipboard.writeText(md); showToast(DICT[lang].mdCopied); }
+      catch { showToast('Copy blocked by browser.'); }
+    });
+
+    document.getElementById('btnPdf').addEventListener('click', () => window.print());
+
+    function applyLang() {
+      const d = DICT[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.textContent = d[k];
+      });
+      document.getElementById('langBtn').textContent = lang === 'zh' ? 'EN' : '中文';
+      renderEditor();
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      applyLang();
+    });
+
+    applyLang();
+    loadSample();
+  </script>
+</body>
+</html>
